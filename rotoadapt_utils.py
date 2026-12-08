@@ -1295,7 +1295,7 @@ def rotoselect_efficient(WF, pool_data, cas_en, po, oo, adapt_threshold = 1e-5):
                     E4.append(expectation_value(WF.ci_coeffs, [H4], WF.ci_coeffs, WF.ci_info))
                     N_Paulis_pool += N_Paulis_H4
 
-            E_samples_pool.append((E0, E1, E4))
+            E_samples_pool.append((E0, np.array(E1), np.array(E4)))
             E1 = np.array(E1) + np.repeat([E0], 3)
             E4 = np.array(E4)
 
@@ -1348,8 +1348,8 @@ def rotoselect_efficient(WF, pool_data, cas_en, po, oo, adapt_threshold = 1e-5):
 
         print('OPERATOR->', op_index)
         print('E0:', E_samples_pool[op_index][0])
-        print('E1:', E_samples_pool[op_index][1])
-        print('E4:', E_samples_pool[op_index][2])
+        print('E1:', E_samples_pool[op_index][1].tolist())
+        print('E4:', E_samples_pool[op_index][2].tolist())
         print(f'Theta {theta_pool[op_index]} - Energy {energy_pool[op_index]} - previous {E_prev_adapt}')
     
         # deltaE_adapt = np.abs(energy_pool[op_index]-E_prev_adapt) # with respect to previous layer
